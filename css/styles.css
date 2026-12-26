@@ -1399,6 +1399,83 @@ button, .btn, .icon-btn, .amount, .copy, .nav-toggle, .site-nav a, summary {
   .page-head + .section { padding-top: 40px; }
 }
 
+/* ---------- live translation ----------
+   The page is exactly one screen tall and never scrolls itself: Baian's frame
+   takes everything left under the header and scrolls on its own. */
+
+.translation-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.translation-page .site-header { flex: none; }
+.translation { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+
+.translation__bar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding-block: 10px;
+}
+.translation__title { font-size: 1.0625rem; font-weight: 600; line-height: 1.4; }
+.translation__direct { font-size: 0.9375rem; line-height: 1.4; }
+/* On a phone the title and link share the first line, and this sits under both */
+.translation__how { order: 1; flex-basis: 100%; margin: 0; font-size: 0.875rem; line-height: 1.4; text-wrap: balance; color: var(--ink-2); }
+
+.translation__frame { position: relative; flex: 1; min-height: 0; background: var(--surface); }
+.translation__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  /* Baian's page is a light one. Saying so keeps the frame see-through until it
+     loads, instead of a white flash over the message behind it. */
+  color-scheme: light;
+}
+.translation__behind { max-width: 28em; margin: 0 auto; padding: 48px var(--gutter); text-align: center; color: var(--ink-2); }
+
+.translation__none { padding-block: 64px; text-align: center; }
+.translation__none p { margin-bottom: 24px; }
+
+.translation-page { --header-height: 68px; }
+.translation-page .site-header__inner { min-height: var(--header-height); }
+@media (max-width: 899px) {
+  .translation-page { --header-height: 56px; }
+  /* The menu ends at the bottom of the screen, so it adds nothing to scroll to */
+  .translation-page .site-nav { height: calc(100dvh - var(--header-height) - env(safe-area-inset-top, 0px)); }
+}
+/* A phone on its side: every line counts, and the frame keeps clear of the notch */
+@media (max-height: 480px) {
+  .translation-page { --header-height: 48px; }
+  .translation-page .site-header { --brand-size: 22px; }
+  .translation__bar { padding-block: 4px; }
+  .translation__how { display: none; }
+  .translation__frame {
+    margin-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+}
+@media (min-width: 900px) and (min-height: 481px) {
+  .translation__bar { flex-wrap: nowrap; gap: 20px; padding-block: 24px 20px; }
+  .translation__title { font-size: 1.75rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.025em; white-space: nowrap; }
+  .translation__how { order: 0; flex: 1; font-size: 1.0625rem; }
+  .translation__direct { flex: none; font-size: 1.0625rem; }
+  /* The frame becomes a rounded panel as wide as the rest of the site */
+  .translation__frame {
+    width: calc(100% - 2 * var(--gutter));
+    max-width: calc(var(--wrap) - 2 * var(--gutter));
+    margin: 0 auto 32px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 0 0 1px var(--hairline), var(--lift);
+    overflow: hidden;
+  }
+}
+
 /* ---------- monthly timetable ---------- */
 
 .month-bar {

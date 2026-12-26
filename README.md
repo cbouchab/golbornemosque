@@ -8,9 +8,9 @@ Prayer times come from the mosque's own timetable, the one its TV screens show, 
 
 ## What's on it
 
-**Welcome message** (every page, once): the first time someone opens the site, a short welcome from the trust appears over the page. Closing it (the button, ×, Esc, or a tap outside) takes them to the page; their browser remembers, so it never shows again.
+**Welcome message** (every page except Live translation, once): the first time someone opens the site, a short welcome from the trust appears over the page. Closing it (the button, ×, Esc, or a tap outside) takes them to the page; their browser remembers, so it never shows again.
 
-**Prayer times strip** (every page): sits under the menu and scrolls away with the page. It shows today's adhan and iqamah times for Fajr to Isha, plus sunrise, and highlights the next prayer. After Isha it moves on to tomorrow. It says "Mosque timetable" when the times come from the mosque's own timetable, "Powered by MyLocalMasjid" for times synced from MyLocalMasjid, and "Calculated times" otherwise.
+**Prayer times strip** (every page except Live translation): sits under the menu and scrolls away with the page. It shows today's adhan and iqamah times for Fajr to Isha, plus sunrise, and highlights the next prayer. After Isha it moves on to tomorrow. It says "Mosque timetable" when the times come from the mosque's own timetable, "Powered by MyLocalMasjid" for times synced from MyLocalMasjid, and "Calculated times" otherwise.
 
 **Home page** (`index.html`):
 
@@ -37,6 +37,13 @@ Prayer times come from the mosque's own timetable, the one its TV screens show, 
 
 - A short form: first and last name, email, phone (optional) and "I am interested in". Pressing **Register** saves the sign-up and emails it to info@; the trust also sees it on the private `/admin` page (see **Volunteer sign-ups** below).
 
+**Live translation** (`translation.html`, at `/translation`):
+
+- The khutbah's live translation, for people to read or listen to on their phones in the prayer hall. It shows the mosque's page at Baian, the translation service, in a frame that fills the screen under a slim header; the prayer times strip, welcome message and footer are left out to give it room.
+- The Jumu'ah and Services cards on the home page link to it.
+- **Open it full screen** goes straight to Baian's own page. Keep this link: Baian allows its page to be shown inside others today but doesn't promise to, and this is the way in if that ever stops.
+- Sound and live words can only be checked while a khutbah is being translated.
+
 **Monthly timetable** (`timetable.html`):
 
 - Adhan and iqamah times for every day of the month, with Hijri dates. In a month the mosque has only partly published, calculated days are marked with *.
@@ -50,7 +57,7 @@ Daily adhan and iqamah times come from the mosque's timetable files (see [Prayer
 | Setting | What it does |
 |---|---|
 | `myLocalMasjid` | The mosque's MyLocalMasjid listing (its id and page address). |
-| `jumuah` | Khutbah and prayer times for Friday, e.g. `khutbah: "13:15", prayer: "13:45"`. Used only if MyLocalMasjid has no Jumu'ah times. On Fridays the prayer time is shown as the Jumu'ah iqamah. Also `languages` (the khutbah's languages), `liveTranslation` and `liveTranslationUrl`: the mosque's Baian live translation page (the QR code on the notice in the mosque), linked from the Jumu'ah card. |
+| `jumuah` | Khutbah and prayer times for Friday, e.g. `khutbah: "13:15", prayer: "13:45"`. Used only if MyLocalMasjid has no Jumu'ah times. On Fridays the prayer time is shown as the Jumu'ah iqamah. Also `languages` (the khutbah's languages), `liveTranslation` (the Jumu'ah card's Live translation row; `null` hides it) and `liveTranslationUrl`: the address of the mosque's Baian page (the QR code on the notice in the mosque), shown on the Live translation page. This is the only place to change it. With `null`, the home page's links to the Live translation page are hidden, and the page itself says there is no live translation at the moment. |
 | `notices` | Announcements shown at the top of the home page. Each one hides itself after its `until` date. |
 | `welcome` | The welcome message shown once to each new visitor, on whichever page they open first. Their browser remembers it so it isn't shown again; raise `version` to show a new message to everyone once more, or set `enabled: false` to turn it off. |
 | `donations.sumup` | Card donations through SumUp's widget: the amount buttons and the one picked at first. See below. |
@@ -258,6 +265,7 @@ about.html        Our story, the mission and the trust
 timetable.html    Monthly, printable timetable
 news.html         All news
 volunteer.html    The volunteer sign-up form
+translation.html  The khutbah's live translation (Baian's page in a frame)
 news-post.html    The page each post is built on (by functions/news/[slug].js)
 admin.html        The private posting page for News
 404.html          Shown for addresses that don't exist
@@ -275,6 +283,7 @@ js/about.js       The scrolling timeline on the About page
 js/news.js        News cards on the News and home pages
 js/lightbox.js    The photo viewer on each News post
 js/volunteer.js   Sends the volunteer form
+js/translation.js Puts Baian's page, from js/config.js, into the Live translation page
 js/news-format.js The simple formatting posts are written in (used on Cloudflare and in the preview)
 js/admin.js       The posting page
 js/site.js        Mobile menu, footer year, welcome message

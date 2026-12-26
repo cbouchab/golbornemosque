@@ -78,7 +78,8 @@ window.MOSQUE_CONFIG = {
   // has no Jumu'ah times. On Fridays the prayer time is shown as the Jumu'ah iqamah.
   // `languages` and `liveTranslation` show in the Jumu'ah card (null hides them).
   // `liveTranslationUrl` is the mosque's Baian page (the QR code on the notice in
-  // the mosque); with it, the row links there for people to listen or read along.
+  // the mosque). It opens inside the site's own page, /translation, which the
+  // Jumu'ah and Services cards link to. With null those links are hidden.
   jumuah: {
     khutbah: null,
     prayer: null,

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Live translation · Golborne Mosque, Golborne Road, London W10</title>
+  <meta name="description" content="Follow the Friday khutbah at Golborne Mosque in your own language: read the live translation on your phone, or listen with headphones.">
+  <meta name="theme-color" content="#333333">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Live translation · Golborne Mosque">
+  <meta property="og:description" content="Read or listen to the khutbah’s translation on your phone.">
+  <meta property="og:image" content="https://golbornemosque.org/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Golborne Mosque badge: a gold dome, minaret and crescent on grey, with the name in English and Arabic.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/icons/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/assets/icons/favicon-16x16.png" type="image/png" sizes="16x16">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@600;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="translation-page" data-welcome="off">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="/">
+        <img class="brand__logo" src="/assets/symbol.svg" width="30" height="38" alt="">
+        <span class="brand__text">
+          <span class="brand__name">Golborne Mosque</span>
+        </span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="nav-toggle__label">Menu</span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="/#prayer-times">Prayer times</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/about">About</a></li>
+          <li><a href="/news">News</a></li>
+          <li><a class="nav-volunteer" href="/volunteer">Volunteer</a></li>
+          <li><a class="nav-donate" href="/#donate">Donate</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Used on phones in the prayer hall, so the translation gets the whole screen under a
+       slim header: no prayer times strip, welcome message or footer on this page. -->
+  <main id="main" class="translation">
+    <div class="wrap translation__bar">
+      <h1 class="translation__title">Live translation</h1>
+      <!-- js/translation.js fills in the link and the frame from jumuah.liveTranslationUrl in js/config.js -->
+      <p class="translation__how" id="translation-how" hidden>Pick a language, then read, or listen with headphones.</p>
+      <a class="text-link translation__direct" data-translation-link target="_blank" rel="noopener" hidden>Open it full screen <span aria-hidden="true">↗</span></a>
+    </div>
+
+    <div class="translation__frame" id="translation-frame" hidden>
+      <!-- Sits behind the frame, so it shows only while the frame is empty. The link above
+           does the same job, so this one is left out for keyboards and screen readers. -->
+      <p class="translation__behind" aria-hidden="true">The translation is opening. If it doesn’t appear, <a data-translation-link target="_blank" rel="noopener" tabindex="-1">open it full screen</a>.</p>
+    </div>
+
+    <div class="wrap translation__none" id="translation-none" hidden>
+      <p>There is no live translation at the moment.</p>
+      <a class="btn btn--gold" href="/">Go to the home page</a>
+    </div>
+    <noscript><p class="wrap translation__none">The live translation needs JavaScript switched on.</p></noscript>
+  </main>
+
+  <script defer src="/js/config.js"></script>
+  <script defer src="/js/site.js"></script>
+  <script defer src="/js/translation.js"></script>
+</body>
+</html>

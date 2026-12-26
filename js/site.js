@@ -91,10 +91,12 @@
    * someone opens first. The browser remembers it was shown, so it never comes
    * back until `version` changes. Where the browser won't let the site remember
    * anything (storage blocked), it isn't shown at all rather than on every page.
+   * A page with data-welcome="off" on its body never shows it (and doesn't use it
+   * up): people open the live translation mid-khutbah.
    */
   function initWelcome() {
     const w = window.MOSQUE_CONFIG && window.MOSQUE_CONFIG.welcome;
-    if (!w || !w.enabled || typeof HTMLDialogElement !== "function") return;
+    if (!w || !w.enabled || document.body.dataset.welcome === "off" || typeof HTMLDialogElement !== "function") return;
 
     const key = `golborne-welcome-${w.version || 1}`;
     try {
